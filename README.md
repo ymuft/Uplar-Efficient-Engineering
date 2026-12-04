@@ -18,7 +18,7 @@ Engineering discipline for AI coding agents and human reviewers.
 
 ## Engenharia antes de automação
 
-A Uplar Efficient Engineering é uma skill para planejar, implementar e revisar software com eficiência mensurável, arquitetura sustentável e controle de regressões. Nasceu de problemas reais de engenharia na Uplar e foi generalizada para diferentes stacks.
+A Uplar Efficient Engineering é uma skill para planejar, implementar e revisar software com eficiência mensurável, arquitetura sustentável e controle de regressões. É uma ferramenta independente, aplicável a diferentes stacks e domínios.
 
 | Pilar | O que exige |
 | --- | --- |
