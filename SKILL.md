@@ -2,7 +2,7 @@
 name: uplar-efficient-engineering
 description: Plan, implement and review software changes with measurable efficiency, maintainable architecture, root-cause debugging, regression protection and bounded AI-agent iteration. Use for executable changes, performance work, code reviews and repeated failures.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Uplar Efficient Engineering
@@ -27,16 +27,18 @@ Preserve correctness, security and approved behavior. Optimize with evidence; do
 - Keep logs and fixtures free of secrets and sensitive data; use controlled environments. See [engineering checks](references/engineering-checks.md) for relevant detail.
 
 ## 3. Anti-loop protocol
-- Reproduce the issue and isolate the divergent layer before editing. Add a regression test that fails for the correct reason when feasible; otherwise record an equivalent independent reproduction or explain the limitation.
-- State a falsifiable hypothesis, predicted observation and a bounded change. Change one causal factor at a time; preserve the original baseline and independent expected result.
-- Run the reproduction and relevant regressions. Record the observation and what it proves or rules out. A passing test is insufficient if it no longer verifies the original requirement.
-- After two consecutive correction attempts without new causal evidence, stop speculative edits. Revert only your own failed changes where safe, preserve evidence and report the blocker. Resume only with a materially new observation, input, or approved contract clarification.
-- Never weaken assertions, expand tolerances, edit fixtures or expected results, bypass validation, or catch-and-ignore errors just to make tests pass. Legitimate contract changes need independent justification and appropriate approval.
-- Do not transfer an unresolved task to another agent without the baseline, reproduction, attempts, diffs, observations and next discriminating test. See [anti-loop protocol](references/anti-loop.md).
+For defects, failed verification, repeated tool errors or review cycles, read [the anti-loop protocol](references/anti-loop.md) before the next correction.
+- Establish an independent expected outcome and a minimal executable or observable reproduction on the affected path. Do not repair blindly when evidence is missing. For intermittent failures, use a bounded sampling plan.
+- Keep an incident ledger: baseline, failure fingerprint, hypotheses, predicted observations, attempts, evidence and budget. Resume it after context loss, review or agent handoff.
+- Test the most discriminating hypothesis first; prefer read-only investigation. Each correction must target a causal mechanism, preserve unrelated work and have a reversible diff.
+- Stop speculative edits after two consecutive failed corrections without material causal evidence. After three failed corrections in total, require a diagnostic review and an explicitly renewed bounded budget before any further correction. Neither rule resets on wording, agent or superficial state changes.
+- Detect repeated failing commands, repeated state, alternating fixes and repeated review findings; redirect to a distinct diagnostic or mark the affected scope blocked. Do not retry deterministic errors unchanged. Bound transient retries separately.
+- Prove the original defect on the baseline and its resolution on the final candidate where feasible. Check the actual affected path, negative controls and relevant regressions; preserve assertions, tolerances, permissions and independent expected outputs. Do not treat mocks, stale builds or successful commands as proof of behavior.
+- When stopping, preserve the ledger and reproducer, undo only your own failed hunks when safe, and state the missing evidence or decision and next discriminating test. Continue independent work; never conceal a blocker or silently expand scope.
 
 ## 4. Review and quality gate
 - Review actual diff and relevant surrounding code. Check correctness, regression risk, maintainability, security, scaling, data integrity, failure handling and unauthorized scope changes.
-- Run applicable lint, unit, integration and end-to-end checks; include negative paths, unchanged flows, missing data and growing volume. Use independent expected outputs for calculations; mocks do not establish real integration behavior.
+- Run applicable lint, unit, integration and end-to-end checks on the final candidate; include negative paths, unchanged flows, missing data and growing volume. Use independent expected outputs for calculations; mocks do not establish real integration behavior.
 - Compare before/after under equivalent conditions. For database work, inspect actual commands and plans where relevant; for UI, inspect real journeys and network/render behavior. Do not run saturation tests in production without an authorized controlled plan.
 - Classify confirmed findings by severity and supply file/line, evidence, impact and acceptance test. Separate observations from hypotheses and optional improvements. Do not invent defects to fill a review.
 - Block acceptance for material correctness, security, integrity or required verification gaps. Continue independent work when only a specific scope is blocked. No deploy or irreversible action without authorization and applicable gates.
