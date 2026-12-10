@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2026-12-10
+
+- Added request-elimination-first performance rules and zero-request acceptance budgets for presentation-only interactions.
+- Documented request-scoped reuse, draft preservation, authoritative authorization, immutable content-addressed assets, mutable aliases, error caching and private response boundaries.
+- Added a domain-neutral synthetic browser regression scenario, cold/warm measurement and negative controls. No runtime evaluations executed for this documentation update.
+
 ## 1.1.0 — 2026-12-04
 
 - Defined failure fingerprints, incident ledgers, causal progress and bounded diagnostic budgets.

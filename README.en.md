@@ -9,7 +9,7 @@ An engineering skill for AI coding agents and human reviewers. It combines measu
 ## Core principles
 
 - Keep a single authoritative implementation of business rules.
-- Measure workload and resource use before optimizing; verify scaling with representative volumes.
+- Measure workload and resource use before optimizing; eliminate avoidable requests before batching or caching; verify scaling with representative volumes.
 - Preserve correctness, security, compatibility and approved user experience.
 - Freeze speculative edits after two consecutive failed corrections without new causal evidence; after three failed corrections in total, require diagnostic review and explicitly renewed bounded budget. Detect repeated actions and oscillation without penalizing productive diagnostics.
 - Review actual diffs and independent acceptance criteria, not only passing tests or agent summaries.
@@ -24,6 +24,7 @@ Add a project instruction asking agents to apply this skill to executable change
 
 - [Skill](SKILL.md): essential instructions.
 - [Engineering checks](references/engineering-checks.md): technical patterns and acceptance evidence.
+- [Request efficiency](references/request-efficiency.md): local interactions, request budgets, safe HTTP caching and verification.
 - [Anti-loop](references/anti-loop.md): diagnosis, failure fingerprints, bounded correction, verification and handoff.
 - [Evaluation scenarios](evals/anti-loop-cases.md): synthetic tests of compliance and false stoppage; model runs pending.
 - [Synthetic review example](examples/review-example.md): N+1.

@@ -6,7 +6,7 @@
 
 Engineering discipline for AI coding agents and human reviewers.
 
-![Version](https://img.shields.io/badge/version-1.1.0-24292f?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.2.0-24292f?style=flat-square)
 ![Stack](https://img.shields.io/badge/stack-agnostic-24292f?style=flat-square)
 ![Method](https://img.shields.io/badge/method-evidence--driven-24292f?style=flat-square)
 
@@ -22,7 +22,7 @@ A Uplar Efficient Engineering é uma skill para planejar, implementar e revisar 
 
 | Pilar | O que exige |
 | --- | --- |
-| Performance | Medir consultas, requests, payload e trabalho por item. |
+| Performance | Eliminar trabalho evitável antes de aplicar cache; medir requests, SQL, payload e latência. |
 | Arquitetura | Uma fonte de verdade por regra; abstrações justificadas. |
 | Anti-loop | Causa-raiz, hipóteses verificáveis e limite de correções especulativas. |
 | Integridade | Segurança, precisão, compatibilidade e regras de negócio preservadas. |
@@ -77,6 +77,7 @@ O reconhecimento automático depende do agente. A skill é orientação textual,
 | --- | --- |
 | [SKILL.md](SKILL.md) | Instruções essenciais do agente |
 | [Engineering checks](references/engineering-checks.md) | Backend, dados, frontend, segurança e escala |
+| [Request efficiency](references/request-efficiency.md) | Eliminação de requests, cache seguro e orçamento por interação |
 | [Anti-loop protocol](references/anti-loop.md) | Diagnóstico, severidade e handoff |
 | [Anti-loop evaluations](evals/anti-loop-cases.md) | Casos sintéticos e critérios de avaliação |
 | [Review example](examples/review-example.md) | Caso sintético de revisão N+1 |

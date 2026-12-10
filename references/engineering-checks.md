@@ -25,3 +25,7 @@ Apply only checks relevant to the change. Budgets are journey-specific; there ar
 - Compare before/after with the same data scale, cache state, concurrency, hardware and measurement method. Report environment and limitations; never claim causation from correlation alone.
 - Preserve necessary locks, authorization checks and validation even if they increase counters. A justified measured exception is better than an arbitrary target.
 - Queues, shared cache and new services need demonstrated demand, durability, idempotency, bounds, monitoring, failure recovery, security and rollback. Simpler synchronous work may be preferable.
+
+## Request elimination and cache delivery
+
+Use [request efficiency and caching](request-efficiency.md) when changing navigation, read paths, HTTP delivery or caching. Eliminate unnecessary work first; measure the complete journey and preserve authoritative boundaries. A 304 saves response bytes but may still invoke the origin and application. A cache hit does not prove the request was unnecessary.
